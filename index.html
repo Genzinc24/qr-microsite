@@ -1,0 +1,85 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>QR Code Generator — Cebu Biz Tools</title>
+  <meta name="description" content="Fast, free QR code generator with save & download. Built for Cebu businesses by Dave." />
+  <link rel="icon" href="assets/favicon.png" />
+  <link rel="manifest" href="manifest.json" />
+  <meta name="theme-color" content="#22c55e" />
+  <link rel="apple-touch-icon" href="assets/icon-192.png" />
+  <meta name="apple-mobile-web-app-capable" content="yes" />
+  <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+  <header class="site-header">
+    <div class="container">
+      <h1>QR Code Generator</h1>
+      <p class="tagline">Create, customize, and download QR codes. Perfect for menus, promos, and payments in Cebu.</p>
+    </div>
+  </header>
+
+  <main class="container" id="tool">
+    <section class="card">
+      <h2>Create your QR</h2>
+      <div class="grid">
+        <div class="controls">
+          <label for="qr-input">Text/URL</label>
+          <textarea id="qr-input" placeholder="Paste a URL or any text"></textarea>
+          <div class="two-col">
+            <div>
+              <label for="qr-size">Size</label>
+              <select id="qr-size">
+                <option value="128">128 px</option>
+                <option value="256" selected>256 px</option>
+                <option value="384">384 px</option>
+                <option value="512">512 px</option>
+              </select>
+            </div>
+            <div>
+              <label for="qr-margin">Margin</label>
+              <select id="qr-margin">
+                <option value="0">0</option>
+                <option value="2" selected>2</option>
+                <option value="4">4</option>
+                <option value="8">8</option>
+              </select>
+            </div>
+          </div>
+          <div class="two-col">
+            <div>
+              <label for="qr-color">Foreground color</label>
+              <input type="color" id="qr-color" value="#000000" />
+            </div>
+            <div>
+              <label for="qr-bg">Background color</label>
+              <input type="color" id="qr-bg" value="#ffffff" />
+            </div>
+          </div>
+          <button class="btn primary" id="generate-btn">Generate QR</button>
+          <button class="btn" id="download-btn" disabled>Download PNG</button>
+        </div>
+        <div class="preview">
+          <div id="qrcode" class="qrcode"></div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer container">
+    <p>© <span id="year"></span> Cebu Biz Tools by Dave.</p>
+  </footer>
+
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/qrcodejs/1.0.0/qrcode.min.js"></script>
+  <script src="script.js"></script>
+  <script>
+    if ('serviceWorker' in navigator) {
+      window.addEventListener('load', function(){
+        navigator.serviceWorker.register('service-worker.js');
+      });
+    }
+  </script>
+</body>
+</html>
